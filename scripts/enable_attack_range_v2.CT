@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="38">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>901</ID>
+      <Description>"sdev.EnableAttackRange v2 (Bowie)"</Description>
+      <Options moManualExpandCollapse="1" moActivateChildrenAsWell="1" moDeactivateChildrenAsWell="1"/>
+      <LastState Value="" Activated="1" RealAddress="00000000"/>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>900</ID>
+          <Description>"pve"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(newmem,128)
+
+newmem:
+pushad
+
+mov ebp,[esp+24]
+mov ecx,[esp+28]
+
+push 04  // margin
+push ecx // skillRange
+// mob-&gt;mobInfo
+mov eax,[ebp+000000D4]
+// mobInfo-&gt;size
+movzx eax,byte ptr[eax+3F]
+push eax // targetSize
+// mob-&gt;object.pos
+lea eax,[ebp+7C]
+push eax // targetPos
+push ebx // user
+call sdev.EnableAttackRange
+add esp,14
+test al,al
+
+popad
+
+je failure
+
+mov al,01
+retn 08
+
+failure:
+xor al,al
+retn 08
+
+00458000:
+jmp newmem
+db 90 90 90
+
+[DISABLE]
+dealloc(newmem)
+00458000:
+sub esp,10
+push ebp
+mov ebp,[esp+18]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>898</ID>
+          <Description>"pvp"</Description>
+          <LastState Activated="1"/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(newmem,128)
+
+newmem:
+pushad
+
+push 04  // margin
+push ecx // skillRange
+push 01  // targetSize
+// user-&gt;object.pos
+lea eax,[ebx+000000D0]
+push eax // targetPos
+push edi // user
+call sdev.EnableAttackRange
+add esp,14
+test al,al
+
+popad
+
+je failure
+
+mov al,01
+retn
+
+failure:
+xor al,al
+retn
+
+00457F50:
+jmp newmem
+db 90 90 90 90
+
+[DISABLE]
+dealloc(newmem)
+00457F50:
+sub esp,18
+mov eax,[edi+000012F0]
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>
