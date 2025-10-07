@@ -42,59 +42,6 @@ namespace packet_gem
     }
 
     /// <summary>
-    /// Adds support for perfect lapisian.
-    /// </summary>
-    bool lapisian_add_perfect(CItem* lapisian, CItem* item)
-    {
-        constexpr int max_enchant_step = 20;
-        constexpr int armor_difference = 50;
-
-        auto enchantStep = CItem::GetEnchantStep(item);
-        auto isWeapon = CItem::IsWeapon(item);
-
-        if (!isWeapon && enchantStep > armor_difference)
-            enchantStep -= armor_difference;
-
-        if (enchantStep >= max_enchant_step)
-            return false;
-
-        auto successRate = lapisian->info->reqRec;
-        if (successRate != 10000)
-            return false;
-
-        auto lapisianLv = lapisian->info->attackTime;
-        if (!lapisianLv || lapisianLv > max_enchant_step)
-            return false;
-
-        // Hot Time Lapisia +1
-        if (enchantStep < 10 && lapisian->info->itemId == 95005)
-            return true;
-
-        // 0: weapon, 1: defense
-        auto lapisianType = std::to_underlying(lapisian->info->country);
-        auto lapisianStep = lapisian->info->range;
-
-        if (isWeapon)
-        {
-            // Weapon Lapisia +1
-            if (enchantStep < 10 && lapisian->info->itemId == 95004)
-                return true;
-            else if (enchantStep == lapisianStep && lapisianType == 0)
-                return true;
-        }
-        else
-        {
-            // Armor Lapisia +1
-            if (enchantStep < 10 && lapisian->info->itemId == 95009)
-                return true;
-            else if (enchantStep == lapisianStep && lapisianType == 1)
-                return true;
-        }
-
-        return false;
-    }
-
-    /// <summary>
     /// Handles incoming 0x80B packets.
     /// </summary>
     void handler_0x80B(CUser* user, GameItemRemake5Incoming_EP6_4* incoming)
