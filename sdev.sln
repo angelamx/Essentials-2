@@ -35,15 +35,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "mini-gmp", "mini-gmp", "{02
 		mini-gmp\mini-mpq.h = mini-gmp\mini-mpq.h
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "discord-rpc", "discord-rpc\discord-rpc.vcxproj", "{A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Eterno", "Eterno\Eterno.vcxproj", "{F4641AAA-1D09-4AB7-81FA-12548C19132C}"
-	ProjectSection(ProjectDependencies) = postProject
-		{29537CBC-49D6-400E-8649-FA38DED6E750} = {29537CBC-49D6-400E-8649-FA38DED6E750}
-		{A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374} = {A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374}
-		{B72BDD57-D682-4B48-A0FA-37E8A5FCD0A4} = {B72BDD57-D682-4B48-A0FA-37E8A5FCD0A4}
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x86 = Debug|x86
@@ -74,14 +65,6 @@ Global
 		{29E1E2C5-FA64-460F-B0D8-142FCC8D0BF2}.Debug|x86.Build.0 = Debug|Win32
 		{29E1E2C5-FA64-460F-B0D8-142FCC8D0BF2}.Release|x86.ActiveCfg = Release|Win32
 		{29E1E2C5-FA64-460F-B0D8-142FCC8D0BF2}.Release|x86.Build.0 = Release|Win32
-		{A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374}.Debug|x86.ActiveCfg = Debug|Win32
-		{A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374}.Debug|x86.Build.0 = Debug|Win32
-		{A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374}.Release|x86.ActiveCfg = Release|Win32
-		{A337BEAD-DFA8-4AD3-A7C2-B2FE023FA374}.Release|x86.Build.0 = Release|Win32
-		{F4641AAA-1D09-4AB7-81FA-12548C19132C}.Debug|x86.ActiveCfg = Debug|Win32
-		{F4641AAA-1D09-4AB7-81FA-12548C19132C}.Debug|x86.Build.0 = Debug|Win32
-		{F4641AAA-1D09-4AB7-81FA-12548C19132C}.Release|x86.ActiveCfg = Release|Win32
-		{F4641AAA-1D09-4AB7-81FA-12548C19132C}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

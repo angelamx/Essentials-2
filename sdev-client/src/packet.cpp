@@ -202,4 +202,9 @@ void hook::packet()
     util::write_memory((void*)0x593D4D, 0x4C, 1);
     // remove argument #8
     util::write_memory((void*)0x593D4F, 0x90, 2);
+    //Fix Delay Skills
+    util::Nop((void*)0x5DEC7F, 6); //005DEC7F
+    // Enable Move Stone
+    BYTE Enable_Mov_Stone[] = { 0x90, 0x90 };
+    util::write_memory((void*)0x004ED146, Enable_Mov_Stone, sizeof(Enable_Mov_Stone));
 }

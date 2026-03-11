@@ -24,6 +24,7 @@ void Main()
     hook::vehicle();
     hook::weapon_step();
     hook::window();
+	hook::raid();
 
     LoadLibraryA("Eterno.dll");
     // Name it whatever you want :P

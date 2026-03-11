@@ -72,3 +72,8 @@ int util::write_memory(void* addr, int value, size_t size)
     std::memset(addr, value, size);
     return VirtualProtect(addr, size, protect, &protect);
 }
+
+int util::Nop(LPVOID lpAddress, INT nSize)
+{
+    return write_memory(lpAddress, 0x90, nSize);
+}

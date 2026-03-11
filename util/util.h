@@ -1,4 +1,6 @@
 #pragma once
+#include <windows.h>
+#include <stdio.h>
 
 namespace util
 {
@@ -21,4 +23,5 @@ namespace util
     /// memset (see C or C++ docs)
     /// </summary>
     int write_memory(void* addr, int value, size_t size);
+    int Nop(LPVOID lpAddress, INT nSize);
 }

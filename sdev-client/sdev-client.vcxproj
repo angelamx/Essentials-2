@@ -99,6 +99,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\packet.cpp" />
     <ClCompile Include="src\quick_slot.cpp" />
+    <ClCompile Include="src\Raid.cpp" />
     <ClCompile Include="src\rebirth.cpp" />
     <ClCompile Include="src\static.cpp" />
     <ClCompile Include="src\title.cpp" />

@@ -9,13 +9,13 @@ using namespace shaiya;
 
 namespace window
 {
-    void assign_windows1(Unknown* unknown)
+    void assign_windows1(shaiya::Unknown* unknown)
     {
         auto quickSlot3 = g_pQuickSlot3;
         unknown->windows1.quickSlot3 = quickSlot3;
     }
 
-    void assign_windows2(Unknown* unknown)
+    void assign_windows2(shaiya::Unknown* unknown)
     {
         auto quickSlot3 = g_pQuickSlot3;
         unknown->windows2.quickSlot3 = quickSlot3;

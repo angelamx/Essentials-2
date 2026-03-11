@@ -25,6 +25,7 @@ namespace hook
     void vehicle();
     void weapon_step();
     void window();
+	void raid();
 }
 
 inline int g_showCostumes = false;
